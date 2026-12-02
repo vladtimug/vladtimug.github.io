@@ -1,0 +1,14 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+@plugin 'daisyui' {
+	themes: light --default, dark --prefersdark;
+}
+
+@theme {
+	--font-serif: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+}
+
+/* Serif headings for prose content */
+.prose :where(h1, h2, h3) {
+	font-family: var(--font-serif);
+}
