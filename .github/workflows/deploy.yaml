@@ -3,6 +3,13 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: ['main']
+    paths:
+        - "my-site/**"
+        - '.github/workflows/deploy.yaml'
+        - '!my-site/README.md'
+        - '!my-site/AGENTS.md'
+        - '!my-site/GEMINI.md'
+        - '!my-site/.github/**'
   workflow_dispatch:
 
 permissions:
