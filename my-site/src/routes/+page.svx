@@ -1,6 +1,9 @@
-# Welcome to My Engineering & Math Notes
+# Interactive notes on math and engineering
 
-Hi! I use this site to document my coding projects and worked solutions to public university courses.
+These are short posts that each explain one idea. Every post starts from a small example and adds interactive demos, so you can change the numbers and see what happens.
 
-## Coursework
-* **[MIT 18.06: Linear Algebra](/courses/mit-1806)** — Blog posts on linear algebra ideas, with examples and interactive demos.
+## Linear algebra
+
+The first series covers linear algebra, following MIT's 18.06 course. The [MIT 18.06 page](/courses/mit-1806) lists every post in the series and includes a tribute to Gilbert Strang, who taught the course.
+
+* [Differences and Sums: Calculus in Disguise](/courses/mit-1806/differences-and-sums): the difference matrix and its inverse, the sum matrix, turn out to be the derivative and the integral. The post has two interactive demos and Python code that runs in your browser.
