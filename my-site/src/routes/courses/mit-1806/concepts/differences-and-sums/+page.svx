@@ -1,0 +1,93 @@
+---
+title: Differences and Sums - Calculus in Disguise
+---
+
+<script>
+	import Math from '#lib/components/Math.svelte';
+	import DifferenceSumDemo from '#lib/components/DifferenceSumDemo.svelte';
+	import StepLimitDemo from '#lib/components/StepLimitDemo.svelte';
+	import PythonRunner from '#lib/components/PythonRunner.svelte';
+	import example from './example.py?raw';
+</script>
+
+# Differences and Sums: Calculus in Disguise
+
+Two of the simplest matrices you can write down are secretly the derivative and the integral. One subtracts neighbouring numbers. The other adds up a running total. Let the steps between the numbers shrink to zero and they turn into differentiation and integration, which is why sums of differences behave like integrals of derivatives, and why the Fundamental Theorem of Calculus holds.
+
+This post builds that connection from a tiny example, lets you explore it in two interactive demos, and then looks at why it matters and where it shows up. All you need is to know how a matrix multiplies a vector, and the rough idea that a derivative measures a rate of change while an integral accumulates it.
+
+## The setup: positions and steps
+
+Suppose you walk along a straight path and write down your position at the end of each minute, starting from position 0. After three minutes your notes read <Math tex={String.raw`\boldsymbol{x} = (3, 5, 4)`} />, in whatever units you like.
+
+From those positions you can work out how far you moved during each minute by subtracting each position from the next one: <Math tex="3 - 0 = 3" />, <Math tex="5 - 3 = 2" />, <Math tex="4 - 5 = -1" />. A negative step means you walked back. Call this list of steps <Math tex={String.raw`\boldsymbol{b} = (3, 2, -1)`} />.
+
+Positions and steps carry the same information, and you can convert in either direction. To get the steps from the positions, subtract neighbours. To get the positions from the steps, add up: after one minute you are at <Math tex="b_1" />, after two at <Math tex="b_1 + b_2" />, after three at <Math tex="b_1 + b_2 + b_3" />.
+
+Both conversions are matrix multiplications. Subtracting neighbours is multiplication by the **difference matrix** <Math tex="A" />:
+
+<Math block tex={String.raw`A\boldsymbol{x} = \begin{bmatrix} 1 & 0 & 0 \\ -1 & 1 & 0 \\ 0 & -1 & 1 \end{bmatrix} \begin{bmatrix} 3 \\ 5 \\ 4 \end{bmatrix} = \begin{bmatrix} 3 \\ 2 \\ -1 \end{bmatrix} = \boldsymbol{b}`} />
+
+and adding up a running total is multiplication by the **sum matrix**:
+
+<Math block tex={String.raw`\begin{bmatrix} 1 & 0 & 0 \\ 1 & 1 & 0 \\ 1 & 1 & 1 \end{bmatrix} \begin{bmatrix} 3 \\ 2 \\ -1 \end{bmatrix} = \begin{bmatrix} 3 \\ 5 \\ 4 \end{bmatrix} = \boldsymbol{x}`} />
+
+The sum matrix undoes exactly what <Math tex="A" /> does, so it is the inverse of <Math tex="A" />, written <Math tex={String.raw`A^{-1}`} />. In short, <Math tex={String.raw`A\boldsymbol{x} = \boldsymbol{b}`} /> takes you from positions to steps, and <Math tex={String.raw`\boldsymbol{x} = A^{-1}\boldsymbol{b}`} /> takes you back. Everything below is about what this pair turns into.
+
+## Playing with it
+
+The demo below extends the walk to six minutes. Drag a point on the top chart to change a position, or a bar on the bottom chart to change a step (the arrow keys work too). Whatever changes turns orange, and the matrix equations underneath update as you go.
+
+<DifferenceSumDemo />
+
+Notice how differently the two sides behave. Move one position and only the two steps beside it change: the step into that point and the step out of it. Subtraction is local. Change one step, though, and every later position shifts by the same amount, because the rest of the walk now starts from a different place. Addition accumulates. The matrices show why: each column of <Math tex="A" /> has just two nonzero entries, while each column of <Math tex={String.raw`A^{-1}`} /> has ones all the way down.
+
+Calculus has the same asymmetry. A derivative at a point depends only on what the function does nearby, while an integral carries the entire history. It also explains why a small error early in a running total never goes away.
+
+## The catch: you need a starting point
+
+There is one detail we have quietly relied on: the list of positions starts at 0. Without it, the steps <Math tex="(3, 2, -1)" /> fit the positions <Math tex="(3, 5, 4)" />, but they also fit <Math tex="(10, 12, 11)" /> and <Math tex="(-4, -2, -3)" />. Shifting the whole walk up or down leaves every step unchanged, so the steps alone cannot tell you where you were.
+
+One extra fact, the starting position, fixes the positions completely. That fact is the pinned point in the demo above, and it is the reason <Math tex="A" /> has an inverse at all. Calculus has a name for the same thing, which we will meet next.
+
+## Shrinking the minute
+
+Now make the readings more frequent: one per second instead of one per minute, then one per millisecond. The short lists become functions of time. The positions become a function <Math tex="x(t)" />, and each step, divided by the length of the time interval <Math tex="h" />, becomes a velocity <Math tex="b(t)" />.
+
+Each piece of the picture picks up a calculus name. Subtracting neighbours and dividing by <Math tex="h" /> gives <Math tex={String.raw`\dfrac{x(t) - x(t-h)}{h}`} />, which approaches the derivative <Math tex="dx/dt" /> as <Math tex="h" /> shrinks. Adding up the steps becomes adding up many thin slices <Math tex={String.raw`b \cdot h`} />, which approaches the integral of <Math tex="b(t)" /> from 0 to <Math tex="t" />. The missing starting position becomes the constant of integration: knowing <Math tex="b(t)" /> gives <Math tex={String.raw`x(t) = \int b\,dt + C`} />, and the starting position <Math tex="x(0) = 0" /> is what fixes <Math tex="C" />.
+
+The second demo lets you shrink the step yourself. Pick a function and a step size, then compare two things: the differences of the samples against the true derivative, and the running sum of the true derivative against the original function.
+
+<StepLimitDemo />
+
+Start with <Math tex="x(t) = t^2" />, a step of 1 and backward differences. The samples are <Math tex="1, 4, 9" />, and their differences are <Math tex="1, 3, 5" />, the odd numbers. The true derivative <Math tex="2t" /> would give <Math tex="2, 4, 6" />. The difference matrix does not return <Math tex="2t" />, it returns <Math tex="2t - 1" />, because <Math tex="x(t) - x(t-h)" /> reports the slope in the middle of the interval, at <Math tex="t - h/2" />, and for this function that slope is <Math tex="2t - h" />. Switch to forward differences and the answer becomes <Math tex="2t + 1" />, off by the same amount in the other direction.
+
+The two errors have opposite signs, so a centered difference, <Math tex={String.raw`\dfrac{x(t+h) - x(t-h)}{2h}`} />, cancels them. For <Math tex="t^2" /> it returns exactly <Math tex="2t" />, whatever the step. For <Math tex="t^3" /> it is not exact, but its error shrinks like <Math tex="h^2" /> instead of <Math tex="h" />, so it improves much faster as the step gets smaller. Now drag the step down. Every error heads to zero, and in the limit the difference matrix becomes the derivative and the sum matrix becomes the integral.
+
+## Why this matters
+
+**It explains the Fundamental Theorem of Calculus.** The theorem says that integration is the inverse of differentiation. For matrices that is the statement that the sum matrix undoes the difference matrix, <Math tex={String.raw`A^{-1}A = I`} />, so adding up the steps returns the positions, and the difference matrix undoes the sum matrix, <Math tex={String.raw`AA^{-1} = I`} />, so subtracting neighbours in a running total returns the steps. Shrinking the step turns these two identities into integrating a derivative and differentiating an integral.
+
+**It turns calculus problems into linear algebra problems.** A differential equation such as <Math tex="dx/dt = b(t)" /> is a statement about functions, which a computer cannot store. Sample the function and it becomes <Math tex={String.raw`A\boldsymbol{x} = \boldsymbol{b}`} />, which a computer can solve.
+
+**It lets facts about matrices carry over to calculus.** The matrix <Math tex="A" /> is invertible because the walk starts at a pinned position, so each list of steps gives exactly one list of positions. In calculus, the initial condition <Math tex="x(0) = 0" /> plays the same role and makes the solution of <Math tex="dx/dt = b(t)" /> unique. Remove the pin and <Math tex="A" /> has no inverse, just as without an initial condition the solution is known only up to the constant <Math tex="C" />.
+
+## Where you will see it
+
+**Simulation.** Engineers who model heat flow, waves or bending beams replace derivatives with difference matrices and solve the resulting linear systems. Taking differences of differences gives the pattern <Math tex="(1, -2, 1)" />, which after dividing by <Math tex="h^2" /> approximates the second derivative <Math tex="d^2x/dt^2" />. Difference matrices are sparse, with only a few nonzero entries per row, so those systems are cheap to solve.
+
+**Time series.** In NumPy, `np.diff` is the difference matrix and `np.cumsum` is the sum matrix. Differencing removes a trend and a cumulative sum puts it back. This is the "I" for integrated in ARIMA forecasting models, and the link between daily returns and prices.
+
+**Motion tracking.** Dead reckoning integrates acceleration into velocity and velocity into position. It drifts for the same reason a running total never forgets an early error: every later sum carries it along, exactly as in the first demo.
+
+**Images.** Edge detection takes differences between neighbouring pixels. Integral images, also called summed-area tables, store running sums so that the total over any rectangle costs four lookups, which is what made early real-time face detection fast enough to run in cameras.
+
+## Run it yourself
+
+The code below reproduces the example in a few lines of NumPy: positions to steps, steps back to positions, and a running sum that approaches an integral. Edit it and press Run. It executes in your browser, so nothing is installed and your code never leaves your machine. The first run downloads Python and NumPy, about 15 MB. Change the positions and run it again, and the sums give back whatever walk you put in.
+
+<PythonRunner code={example} />
+
+## The takeaway
+
+Subtracting neighbours and adding up a running total are inverse matrices, and calculus is what they become when the steps shrink to zero. A derivative is a difference matrix in the limit, and an integral is a sum matrix in the limit. The starting position that the sums need is the constant of integration that the integral needs.

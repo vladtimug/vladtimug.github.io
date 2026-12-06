@@ -1,0 +1,5 @@
+# Concepts
+
+Core linear algebra ideas, each built from a small example and an interactive demo.
+
+1. [Differences and sums: calculus in disguise](/courses/mit-1806/concepts/differences-and-sums) — the difference matrix and its inverse, the sum matrix, are the derivative and the integral.

@@ -25,7 +25,6 @@ export default defineConfig({
 			]
 		}),
 		tailwindcss(),
-		mdsvex({ extensions: ['.svx'] }),
 		sveltekit({
 			extensions: ['.svelte', '.svx'],
 			adapter: adapter({
