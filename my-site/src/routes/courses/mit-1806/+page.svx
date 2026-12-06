@@ -1,3 +1,5 @@
 # MIT 18.06
 
-1. [Concepts](/courses/mit-1806/concepts) — Key ideas explained with examples and interactive demos.
+Blog posts on linear algebra ideas, each built from a small example and an interactive demo based on the content of course as a starting point.
+
+1. [Differences and Sums: Calculus in Disguise](/courses/mit-1806/differences-and-sums) — The difference matrix and its inverse, the sum matrix, are the derivative and the integral.

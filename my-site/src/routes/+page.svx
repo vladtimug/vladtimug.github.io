@@ -3,4 +3,4 @@
 Hi! I use this site to document my coding projects and worked solutions to public university courses.
 
 ## Coursework
-* **[MIT 18.06: Linear Algebra](/courses/mit-1806)** — Key concepts explained with examples and interactive demos.
+* **[MIT 18.06: Linear Algebra](/courses/mit-1806)** — Blog posts on linear algebra ideas, with examples and interactive demos.
