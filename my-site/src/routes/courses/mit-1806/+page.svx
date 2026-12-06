@@ -2,4 +2,18 @@
 
 Blog posts on linear algebra ideas, each built from a small example and an interactive demo based on the content of course as a starting point.
 
+## A tribute to Gilbert Strang
+
+Gilbert Strang joined the MIT faculty in 1962 and began teaching linear algebra in the 1970s. He restructured the class around concrete language that students could follow, understand and use, and showed how the subject connects to everything from pure mathematics to the internet. The course, 18.06, grew until a third of MIT's students took it.
+
+In 2002 he was among the first MIT faculty to put a course on [OpenCourseWare](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/), and millions of people have learned linear algebra from those lectures. He gave his [last lecture](https://www.ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/final-1806-lecture-2023/) on May 15, 2023, to a full lecture hall and more than 6,000 people online, and it is still available there. [MIT News](https://news.mit.edu/2023/gilbert-strang-made-linear-algebra-fun-0531) covered the occasion.
+
+In a 2019 interview he described his approach to teaching:
+
+> Maybe the key point is to think with them, not to just say, "OK, here it is, listen up." I think through the question all over again as they do. And you have to give it time. You can't zip through a proof.
+
+The posts below try to work the same way: start from a small example and take the time to work through it. Thank you, Professor Strang.
+
+## Posts
+
 1. [Differences and Sums: Calculus in Disguise](/courses/mit-1806/differences-and-sums) — The difference matrix and its inverse, the sum matrix, are the derivative and the integral.

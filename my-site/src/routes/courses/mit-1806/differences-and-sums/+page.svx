@@ -87,3 +87,5 @@ Image processing uses both halves. Edge detection takes differences between neig
 This code reproduces the example in NumPy: positions to steps, steps back to positions, and a running sum that approaches an integral. Edit it and press Run. It executes in your browser, so nothing is installed and your code never leaves your machine. The first run downloads Python and NumPy, about 15 MB. Change the positions and run it again, and the sums give back whatever walk you put in.
 
 <PythonRunner code={example} />
+
+The difference and sum matrices, and their link to calculus, come from Gilbert Strang's treatment of the inverse matrix. A short tribute to him is on the [MIT 18.06 page](/courses/mit-1806).
